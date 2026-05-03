@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="bib.ktz.controller.DashboardController"
+            prefHeight="680.0" prefWidth="950.0">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="topbar-lecteur">
+
+            <Label text="📚 Bibliothèque" styleClass="topbar-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="24" alignment="CENTER">
+                <Label fx:id="labelNbEmprunts" text="Mes emprunts : 0" styleClass="topbar-stat-lecteur"/>
+                <Label fx:id="labelNbRetards"  text="" styleClass="topbar-stat-alert"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="labelBienvenue" text="Bienvenue !" styleClass="topbar-welcome-lecteur"/>
+
+            <Button text="⏻  Déconnexion"
+                    onAction="#seDeconnecter"
+                    styleClass="btn-ghost-danger"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="2" styleClass="sidebar-lecteur">
+
+            <Label text="MES ACTIONS" styleClass="sidebar-section-label-lecteur"/>
+
+            <Button text="📖   Catalogue des Livres"
+                    onAction="#ouvrirGestionLivres"
+                    prefWidth="200.0" styleClass="nav-btn-lecteur"/>
+
+            <Button text="🔍   Recherche Avancée"
+                    onAction="#ouvrirRechercheAvancee"
+                    prefWidth="200.0" styleClass="nav-btn-lecteur"/>
+
+            <Button text="🔄   Mes Emprunts"
+                    onAction="#ouvrirGestionEmprunts"
+                    prefWidth="200.0" styleClass="nav-btn-lecteur"/>
+
+            <Button text="🔖   Mes Réservations"
+                    onAction="#ouvrirGestionReservations"
+                    prefWidth="200.0" styleClass="nav-btn-lecteur"/>
+
+            <Button text="🔔   Mes Notifications"
+                    onAction="#ouvrirNotifications"
+                    prefWidth="200.0" styleClass="nav-btn-lecteur"/>
+
+            <Button text="💳   Mon Abonnement"
+                    onAction="#ouvrirMonAbonnement"
+                    prefWidth="200.0" styleClass="nav-btn-lecteur"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane fx:id="panneauPrincipal" styleClass="app-bg">
+            <center>
+                <VBox alignment="CENTER" spacing="16">
+                    <Label text="📚  Bienvenue dans votre espace lecteur"
+                           styleClass="welcome-title"/>
+                    <Label text="Consultez le catalogue, vos emprunts et réservations"
+                           styleClass="welcome-subtitle"/>
+                </VBox>
+            </center>
+        </BorderPane>
+    </center>
+
+</BorderPane>

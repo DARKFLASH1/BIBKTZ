@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="bib.ktz.controller.DashboardController"
+            prefHeight="720.0" prefWidth="1100.0">
+
+    <!-- ═══ EN-TÊTE ═══ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="topbar">
+
+            <Label text="📚 Bibliothèque" styleClass="topbar-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="28" alignment="CENTER">
+                <Label fx:id="labelNbEmprunts" text="Emprunts en cours : 0" styleClass="topbar-stat"/>
+                <Label fx:id="labelNbRetards"  text="" styleClass="topbar-stat-alert"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="labelBienvenue" text="Bienvenue !" styleClass="topbar-welcome"/>
+
+            <Button text="⏻  Déconnexion"
+                    onAction="#seDeconnecter"
+                    styleClass="btn-ghost-danger"/>
+        </HBox>
+    </top>
+
+    <!-- ═══ MENU LATÉRAL ═══ -->
+    <left>
+        <VBox spacing="2" styleClass="sidebar">
+
+            <Label text="NAVIGATION" styleClass="sidebar-section-label"/>
+
+            <Button text="⊞   Tableau de bord"
+                    onAction="#afficherDashboard"
+                    prefWidth="220.0" styleClass="nav-btn nav-btn-active"/>
+
+            <Button text="📖   Gestion des Livres"
+                    onAction="#ouvrirGestionLivres"
+                    prefWidth="220.0" styleClass="nav-btn"/>
+
+            <Button text="🔄   Gestion des Emprunts"
+                    onAction="#ouvrirGestionEmprunts"
+                    prefWidth="220.0" styleClass="nav-btn"/>
+
+            <Button text="🔖   Réservations"
+                    onAction="#ouvrirGestionReservations"
+                    prefWidth="220.0" styleClass="nav-btn"/>
+
+            <Button text="👥   Utilisateurs"
+                    onAction="#ouvrirGestionUtilisateurs"
+                    prefWidth="220.0" styleClass="nav-btn"/>
+
+            <Button text="💳   Abonnements"
+                    onAction="#ouvrirGestionAbonnements"
+                    prefWidth="220.0" styleClass="nav-btn"/>
+
+            <Button text="📊   Rapports"
+                    onAction="#ouvrirRapports"
+                    prefWidth="220.0" styleClass="nav-btn"/>
+
+        </VBox>
+    </left>
+
+    <!-- ═══ ZONE CENTRALE ═══ -->
+    <center>
+        <BorderPane fx:id="panneauPrincipal" styleClass="app-bg">
+            <center>
+                <!-- ÉCRAN D'ACCUEIL DU DASHBOARD -->
+                <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+                <VBox spacing="20" styleClass="content-area" fx:id="dashboardHome">
+
+                    <!-- TITRE PAGE -->
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="Tableau de bord" styleClass="module-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="labelDateJour" text="" styleClass="label-muted"/>
+                    </HBox>
+
+                    <!-- LIGNE 1 : 5 KPI CARDS -->
+                    <HBox spacing="12">
+
+                        <VBox spacing="6" styleClass="stat-card-blue" prefWidth="182" prefHeight="96">
+                            <Label text="📚  TOTAL LIVRES"     styleClass="stat-label"/>
+                            <Label fx:id="kpiTotalLivres"      text="—" styleClass="stat-value"/>
+                            <Label fx:id="kpiLivresSubtitle"   text="dans le catalogue" styleClass="stat-label"/>
+                        </VBox>
+
+                        <VBox spacing="6" styleClass="stat-card-green" prefWidth="182" prefHeight="96">
+                            <Label text="🔄  EMPRUNTS ACTIFS"   styleClass="stat-label"/>
+                            <Label fx:id="kpiEmpruntsActifs"    text="—" styleClass="stat-value"/>
+                            <Label fx:id="kpiEmpruntsSubtitle"  text="en ce moment" styleClass="stat-label"/>
+                        </VBox>
+
+                        <VBox spacing="6" styleClass="stat-card-red" prefWidth="182" prefHeight="96">
+                            <Label text="⚠  EN RETARD"          styleClass="stat-label"/>
+                            <Label fx:id="kpiRetards"            text="—" styleClass="stat-value"/>
+                            <Label fx:id="kpiRetardsSubtitle"    text="à relancer" styleClass="stat-label"/>
+                        </VBox>
+
+                        <VBox spacing="6" styleClass="stat-card-amber" prefWidth="182" prefHeight="96">
+                            <Label text="🔖  RÉSERVATIONS"       styleClass="stat-label"/>
+                            <Label fx:id="kpiReservations"       text="—" styleClass="stat-value"/>
+                            <Label fx:id="kpiReservSubtitle"     text="en attente" styleClass="stat-label"/>
+                        </VBox>
+
+                        <VBox spacing="6" styleClass="stat-card-purple" prefWidth="182" prefHeight="96">
+                            <Label text="👥  UTILISATEURS"       styleClass="stat-label"/>
+                            <Label fx:id="kpiUtilisateurs"       text="—" styleClass="stat-value"/>
+                            <Label fx:id="kpiUtilSubtitle"       text="comptes enregistrés" styleClass="stat-label"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- LIGNE 2 : RETARDS + ACTIONS RAPIDES -->
+                    <HBox spacing="14">
+
+                        <!-- TABLE EMPRUNTS EN RETARD -->
+                        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="⚠  EMPRUNTS EN RETARD"
+                                       styleClass="card-title"
+                                       style="-fx-text-fill:#EF4444;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Voir les emprunts →"
+                                        onAction="#ouvrirGestionEmprunts"
+                                        styleClass="btn-danger"
+                                        style="-fx-font-size:11px; -fx-padding:4 10;"/>
+                            </HBox>
+                            <TableView fx:id="tableRetardsDash" prefHeight="190.0">
+                                <columns>
+                                    <TableColumn fx:id="colRetardUser"  text="Lecteur"      prefWidth="160"/>
+                                    <TableColumn fx:id="colRetardLivre" text="Livre"        prefWidth="190"/>
+                                    <TableColumn fx:id="colRetardDate"  text="Retour prévu" prefWidth="110"/>
+                                    <TableColumn fx:id="colRetardJours" text="Jours retard" prefWidth="100"/>
+                                </columns>
+                                <placeholder>
+                                    <Label text="✓ Aucun emprunt en retard" styleClass="label-success"/>
+                                </placeholder>
+                            </TableView>
+                        </VBox>
+
+                        <!-- ACTIONS RAPIDES + ALERTES -->
+                        <VBox spacing="12" prefWidth="255.0">
+
+                            <VBox spacing="10" styleClass="card">
+                                <Label text="ACTIONS RAPIDES" styleClass="section-label"/>
+                                <Separator/>
+                                <Button text="📖  Ajouter un livre"
+                                        onAction="#ouvrirGestionLivres"
+                                        prefWidth="215.0" prefHeight="36.0"
+                                        styleClass="btn-primary"/>
+                                <Button text="🔄  Nouvel emprunt"
+                                        onAction="#ouvrirGestionEmprunts"
+                                        prefWidth="215.0" prefHeight="36.0"
+                                        styleClass="btn-success"/>
+                                <Button text="👤  Créer un compte"
+                                        onAction="#ouvrirGestionUtilisateurs"
+                                        prefWidth="215.0" prefHeight="36.0"
+                                        styleClass="btn-info"/>
+                                <Button text="📊  Voir les rapports"
+                                        onAction="#ouvrirRapports"
+                                        prefWidth="215.0" prefHeight="36.0"
+                                        styleClass="btn-purple"/>
+                            </VBox>
+
+                            <VBox spacing="8" styleClass="card">
+                                <Label text="ALERTES DU SYSTÈME" styleClass="section-label"/>
+                                <Separator/>
+                                <Label fx:id="labelAlerte1" text="" wrapText="true"
+                                       prefWidth="210" styleClass="label-error"/>
+                                <Label fx:id="labelAlerte2" text="" wrapText="true"
+                                       prefWidth="210" styleClass="label-warning"/>
+                                <Label fx:id="labelAlerte3" text="" wrapText="true"
+                                       prefWidth="210" styleClass="label-success"/>
+                            </VBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- LIGNE 3 : EMPRUNTS EN COURS -->
+                    <VBox spacing="10" styleClass="card">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="EMPRUNTS EN COURS" styleClass="section-label"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Gérer les emprunts →"
+                                    onAction="#ouvrirGestionEmprunts"
+                                    styleClass="btn-info"
+                                    style="-fx-font-size:11px; -fx-padding:4 10;"/>
+                        </HBox>
+                        <TableView fx:id="tableEmpruntsDash" prefHeight="185.0">
+                            <columns>
+                                <TableColumn fx:id="colEmpUser"   text="Lecteur"      prefWidth="170"/>
+                                <TableColumn fx:id="colEmpLivre"  text="Livre"        prefWidth="220"/>
+                                <TableColumn fx:id="colEmpDebut"  text="Date début"   prefWidth="105"/>
+                                <TableColumn fx:id="colEmpRetour" text="Retour prévu" prefWidth="105"/>
+                                <TableColumn fx:id="colEmpStatut" text="Statut"       prefWidth="100"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="Aucun emprunt en cours" styleClass="label-muted"/>
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+
+                </VBox>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+
+</BorderPane>

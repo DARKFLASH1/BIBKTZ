@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.ReservationController"
+      spacing="0" styleClass="app-bg">
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+        <Label text="🔖  Gestion des Réservations" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Filtrer :" styleClass="form-label"/>
+        <ComboBox fx:id="comboFiltreStatut" prefWidth="160.0" prefHeight="36.0"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS" styleClass="content-area">
+
+        <!-- TABLEAU -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="LISTE DES RÉSERVATIONS" styleClass="section-label"/>
+            <TableView fx:id="tableReservations" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colUtilisateur"     text="Utilisateur" prefWidth="180"/>
+                    <TableColumn fx:id="colLivre"           text="Livre"       prefWidth="210"/>
+                    <TableColumn fx:id="colDateReservation" text="Date"        prefWidth="105"/>
+                    <TableColumn fx:id="colStatut"          text="Statut"      prefWidth="115"/>
+                </columns>
+                <placeholder>
+                    <Label text="Aucune réservation enregistrée" styleClass="label-muted"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- FORMULAIRES avec ScrollPane -->
+        <ScrollPane fitToWidth="true" prefWidth="286.0" styleClass="scroll-pane"
+                    hbarPolicy="NEVER">
+            <VBox spacing="16" prefWidth="270.0">
+
+                <VBox spacing="12" styleClass="card">
+                    <Label text="Nouvelle Réservation" styleClass="card-title"/>
+                    <Separator/>
+
+                    <Label text="Lecteur *" styleClass="form-label"/>
+                    <ComboBox fx:id="comboUtilisateur" promptText="Sélectionner un lecteur"
+                              prefWidth="240.0"/>
+
+                    <Label text="Livre *" styleClass="form-label"/>
+                    <ComboBox fx:id="comboLivre" promptText="Sélectionner un livre"
+                              prefWidth="240.0"/>
+
+                    <Label fx:id="labelDisponibilite"
+                           text="Sélectionnez un livre pour voir sa disponibilité"
+                           wrapText="true" prefWidth="240" styleClass="info-box"/>
+
+                    <Button text="🔖  Réserver" onAction="#handleReserver"
+                            prefWidth="240.0" prefHeight="40.0" styleClass="btn-purple"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="card">
+                    <Label text="Actions sur la sélection" styleClass="card-title"/>
+                    <Separator/>
+
+                    <Button fx:id="btnConfirmer" text="✓  Confirmer la réservation" onAction="#handleConfirmer"
+                            prefWidth="240.0" prefHeight="36.0" styleClass="btn-success"/>
+
+                    <Button text="✖  Annuler la réservation" onAction="#handleAnnuler"
+                            prefWidth="240.0" prefHeight="36.0" styleClass="btn-danger"/>
+                </VBox>
+
+                <Label fx:id="labelMessage" text="" wrapText="true" prefWidth="240"
+                       styleClass="info-box"/>
+
+                <VBox.margin><Insets bottom="8"/></VBox.margin>
+            </VBox>
+        </ScrollPane>
+
+    </HBox>
+
+</VBox>

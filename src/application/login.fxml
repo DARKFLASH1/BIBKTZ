@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="bib.ktz.controller.LoginController"
+            prefHeight="480.0" prefWidth="520.0"
+            styleClass="login-root">
+
+    <VBox alignment="CENTER" spacing="0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- En-tête -->
+        <VBox alignment="CENTER" spacing="6" styleClass="login-header">
+            <Label text="📚 Bibliothèque" styleClass="login-brand"/>
+            <Label text="Système de Gestion" styleClass="login-subtitle"/>
+        </VBox>
+
+        <!-- Formulaire -->
+        <VBox alignment="CENTER" spacing="14" styleClass="login-form">
+
+            <Label text="Connexion" styleClass="login-title"/>
+
+            <VBox spacing="5">
+                <Label text="Identifiant" styleClass="form-label"/>
+                <TextField fx:id="champIdentifiant"
+                           promptText="Entrez votre identifiant"
+                           prefWidth="340.0"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Mot de passe" styleClass="form-label"/>
+                <PasswordField fx:id="champMotDePasse"
+                               promptText="Entrez votre mot de passe"
+                               prefWidth="340.0"/>
+            </VBox>
+
+            <Label fx:id="labelErreur" text="" styleClass="login-error"
+                   wrapText="true" prefWidth="340.0"/>
+
+            <Button text="Se connecter"
+                    onAction="#handleConnexion"
+                    prefWidth="340.0"
+                    styleClass="btn-login"/>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

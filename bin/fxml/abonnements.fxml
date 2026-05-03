@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.AbonnementController"
+      spacing="0" styleClass="app-bg">
+
+    <HBox alignment="CENTER_LEFT" styleClass="module-header">
+        <Label text="💳  Gestion des Abonnements et Paiements" styleClass="module-title"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS" styleClass="content-area">
+
+        <!-- TABLEAU -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="LISTE DES ABONNEMENTS" styleClass="section-label"/>
+            <TableView fx:id="tableAbonnements" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colUtilisateur" text="Utilisateur" prefWidth="170"/>
+                    <TableColumn fx:id="colType"        text="Type"        prefWidth="105"/>
+                    <TableColumn fx:id="colDateDebut"   text="Début"       prefWidth="95"/>
+                    <TableColumn fx:id="colDateFin"     text="Fin"         prefWidth="95"/>
+                    <TableColumn fx:id="colStatut"      text="Statut"      prefWidth="105"/>
+                    <TableColumn fx:id="colMontant"     text="Montant"     prefWidth="85"/>
+                </columns>
+                <placeholder>
+                    <Label text="Aucun abonnement enregistré" styleClass="label-muted"/>
+                </placeholder>
+            </TableView>
+
+            <Label fx:id="labelStatutAbonnement"
+                   text="Sélectionnez un abonnement pour voir son statut"
+                   styleClass="info-box"/>
+        </VBox>
+
+        <!-- FORMULAIRES avec ScrollPane -->
+        <ScrollPane fitToWidth="true" prefWidth="296.0" styleClass="scroll-pane"
+                    hbarPolicy="NEVER">
+            <VBox spacing="16" prefWidth="280.0">
+
+                <VBox spacing="11" styleClass="card">
+                    <Label text="Créer un Abonnement" styleClass="card-title"/>
+                    <Separator/>
+
+                    <Label text="Lecteur *" styleClass="form-label"/>
+                    <ComboBox fx:id="comboUtilisateur" promptText="Sélectionner un lecteur"
+                              prefWidth="250.0"/>
+
+                    <Label text="Type d'abonnement *" styleClass="form-label"/>
+                    <ComboBox fx:id="comboTypeAbonnement" promptText="MENSUEL / ANNUEL..."
+                              prefWidth="250.0"/>
+
+                    <Label text="Date de début *" styleClass="form-label"/>
+                    <DatePicker fx:id="champDateDebut" promptText="Sélectionner"
+                                prefWidth="250.0"/>
+
+                    <Label text="Date de fin (calculée)" styleClass="form-label"/>
+                    <DatePicker fx:id="champDateFin" promptText="Calculée automatiquement"
+                                prefWidth="250.0"/>
+
+                    <Label text="Montant (FCFA) *" styleClass="form-label"/>
+                    <TextField fx:id="champMontant" promptText="Calculé automatiquement"
+                               prefWidth="250.0"/>
+
+                    <Button text="✚  Créer l'abonnement"
+                            onAction="#handleCreerAbonnement"
+                            prefWidth="250.0" prefHeight="40.0"
+                            styleClass="btn-success"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="card">
+                    <Label text="Actions sur la sélection" styleClass="card-title"/>
+                    <Separator/>
+
+                    <Button text="✓  Valider le paiement" onAction="#handleValiderPaiement"
+                            prefWidth="250.0" prefHeight="36.0" styleClass="btn-info"/>
+
+                    <Button text="↻  Renouveler l'abonnement" onAction="#handleRenouveler"
+                            prefWidth="250.0" prefHeight="36.0" styleClass="btn-warning"/>
+                </VBox>
+
+                <Label fx:id="labelMessage" text="" wrapText="true" prefWidth="250"
+                       styleClass="info-box"/>
+
+                <VBox.margin><Insets bottom="8"/></VBox.margin>
+            </VBox>
+        </ScrollPane>
+
+    </HBox>
+
+</VBox>

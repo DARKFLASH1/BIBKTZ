@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.RapportController"
+      spacing="0" styleClass="app-bg">
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+        <Label text="📊  Statistiques et Rapports" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄  Actualiser" onAction="#chargerToutesLesStatistiques"
+                styleClass="btn-info" prefHeight="36"/>
+        <Button text="⬇  Exporter CSV" onAction="#handleExporterPDF"
+                styleClass="btn-success" prefHeight="36"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+    <VBox spacing="20" styleClass="content-area">
+
+        <!-- CARTES STATISTIQUES -->
+        <HBox spacing="14">
+
+            <VBox alignment="CENTER" spacing="6" styleClass="stat-card-blue" prefWidth="170" prefHeight="90">
+                <Label text="TOTAL EMPRUNTS" styleClass="stat-label"/>
+                <Label fx:id="labelTotalEmprunts" text="0" styleClass="stat-value"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="6" styleClass="stat-card-green" prefWidth="170" prefHeight="90">
+                <Label text="EN COURS" styleClass="stat-label"/>
+                <Label fx:id="labelEmpruntsEnCours" text="0" styleClass="stat-value"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="6" styleClass="stat-card-red" prefWidth="170" prefHeight="90">
+                <Label text="EN RETARD" styleClass="stat-label"/>
+                <Label fx:id="labelEmpruntsEnRetard" text="0" styleClass="stat-value"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="6" styleClass="stat-card-amber" prefWidth="170" prefHeight="90">
+                <Label text="TOTAL AMENDES" styleClass="stat-label"/>
+                <Label fx:id="labelTotalAmendes" text="0" styleClass="stat-value"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="6" styleClass="stat-card-purple" prefWidth="185" prefHeight="90">
+                <Label text="AMENDES IMPAYÉES" styleClass="stat-label"/>
+                <Label fx:id="labelAmendesImpayees" text="0" styleClass="stat-value"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- GRAPHIQUE + TABLE POPULAIRES -->
+        <HBox spacing="16">
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+                <Label text="TOP 5 — LIVRES LES PLUS EMPRUNTÉS" styleClass="section-label"/>
+                <BarChart fx:id="graphiqueEmprunts" prefHeight="260.0" animated="false">
+                    <xAxis><CategoryAxis label="Titres"/></xAxis>
+                    <yAxis><NumberAxis label="Nb emprunts"/></yAxis>
+                </BarChart>
+            </VBox>
+
+            <VBox spacing="10" prefWidth="320.0" styleClass="card">
+                <Label text="TOP 10 — LIVRES POPULAIRES" styleClass="section-label"/>
+                <TableView fx:id="tableLivresPopulaires" prefHeight="260.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colTitreLivre" text="Titre"       prefWidth="210"/>
+                        <TableColumn fx:id="colNbEmprunts" text="Nb emprunts" prefWidth="95"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucune donnée" styleClass="label-muted"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+        </HBox>
+
+        <!-- RETARDS -->
+        <VBox spacing="10" styleClass="card">
+            <Label text="⚠  EMPRUNTS EN RETARD" styleClass="section-label"
+                   style="-fx-text-fill: #EF4444;"/>
+            <TableView fx:id="tableRetards" prefHeight="195.0">
+                <columns>
+                    <TableColumn fx:id="colRetardUtilisateur" text="Lecteur"      prefWidth="190"/>
+                    <TableColumn fx:id="colRetardLivre"       text="Livre"        prefWidth="230"/>
+                    <TableColumn fx:id="colRetardDatePrevue"  text="Retour prévu" prefWidth="115"/>
+                    <TableColumn fx:id="colRetardNbJours"     text="Jours retard" prefWidth="105"/>
+                </columns>
+                <placeholder>
+                    <Label text="✓ Aucun emprunt en retard" styleClass="label-success"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <Label fx:id="labelMessage" text="" wrapText="true" styleClass="label-success"/>
+
+    </VBox>
+    </ScrollPane>
+
+</VBox>

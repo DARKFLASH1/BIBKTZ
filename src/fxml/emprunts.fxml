@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.EmpruntController"
+      spacing="0" styleClass="app-bg">
+
+    <HBox alignment="CENTER_LEFT" styleClass="module-header">
+        <Label text="🔄  Gestion des Emprunts et Retours" styleClass="module-title"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS" styleClass="content-area">
+
+        <!-- TABLEAU -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="EMPRUNTS EN COURS" styleClass="section-label"/>
+            <TableView fx:id="tableEmprunts" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colUtilisateur" text="Utilisateur"  prefWidth="170"/>
+                    <TableColumn fx:id="colLivre"       text="Livre"        prefWidth="190"/>
+                    <TableColumn fx:id="colDateDebut"   text="Date début"   prefWidth="105"/>
+                    <TableColumn fx:id="colDateRetour"  text="Retour prévu" prefWidth="105"/>
+                    <TableColumn fx:id="colStatut"      text="Statut"       prefWidth="95"/>
+                </columns>
+                <placeholder>
+                    <Label text="Aucun emprunt en cours" styleClass="label-muted"/>
+                </placeholder>
+            </TableView>
+
+            <Label fx:id="labelAmende" text="" wrapText="true" styleClass="info-box"/>
+        </VBox>
+
+        <!-- FORMULAIRES avec ScrollPane -->
+        <ScrollPane fitToWidth="true" prefWidth="286.0" styleClass="scroll-pane"
+                    hbarPolicy="NEVER">
+            <VBox spacing="16" prefWidth="270.0">
+
+                <!-- Nouvel Emprunt (bibliothécaire uniquement) -->
+                <VBox fx:id="cardNouvelEmprunt" spacing="12" styleClass="card">
+                    <Label text="Nouvel Emprunt" styleClass="card-title"/>
+                    <Separator/>
+
+                    <Label text="Lecteur *" styleClass="form-label"/>
+                    <ComboBox fx:id="comboUtilisateur" promptText="Sélectionner un lecteur"
+                              prefWidth="240.0"/>
+
+                    <Label text="Livre *" styleClass="form-label"/>
+                    <ComboBox fx:id="comboLivre" promptText="Sélectionner un livre"
+                              prefWidth="240.0"/>
+
+                    <Label text="Durée (jours) *" styleClass="form-label"/>
+                    <TextField fx:id="champDuree" promptText="Ex: 14" prefWidth="240.0"/>
+
+                    <Button text="✚  Enregistrer l'emprunt"
+                            onAction="#handleNouvelEmprunt"
+                            prefWidth="240.0" prefHeight="40.0"
+                            styleClass="btn-success"/>
+                </VBox>
+
+                <!-- Retour (bibliothécaire uniquement) -->
+                <VBox fx:id="cardRetour" spacing="12" styleClass="card">
+                    <Label text="Retour de Livre" styleClass="card-title"/>
+                    <Separator/>
+
+                    <Label text="Sélectionnez un emprunt dans le tableau puis cliquez sur Retour."
+                           wrapText="true" prefWidth="230" styleClass="label-muted"/>
+
+                    <Button text="↩  Enregistrer le retour"
+                            onAction="#handleRetour"
+                            prefWidth="240.0" prefHeight="40.0"
+                            styleClass="btn-warning"/>
+                </VBox>
+
+                <Label fx:id="labelMessage" text="" wrapText="true" prefWidth="240"
+                       styleClass="info-box"/>
+
+                <VBox.margin><Insets bottom="8"/></VBox.margin>
+            </VBox>
+        </ScrollPane>
+
+    </HBox>
+
+</VBox>

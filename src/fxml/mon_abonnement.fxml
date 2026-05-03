@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.MonAbonnementController"
+      spacing="0" styleClass="app-bg">
+
+    <HBox alignment="CENTER_LEFT" styleClass="module-header">
+        <Label text="💳  Mon Abonnement &amp; Mes Amendes" styleClass="module-title"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS" styleClass="content-area">
+
+        <!-- ABONNEMENT -->
+        <VBox spacing="12" prefWidth="340" styleClass="card">
+            <Label text="MON ABONNEMENT" styleClass="section-label"/>
+            <Separator/>
+
+            <Label fx:id="labelStatutAbo" text="Chargement..." wrapText="true"
+                   styleClass="info-box" prefWidth="300"/>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Type :" styleClass="form-label" prefWidth="110"/>
+                <Label fx:id="labelTypeAbo" text="—" styleClass="topbar-stat-lecteur"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Début :" styleClass="form-label" prefWidth="110"/>
+                <Label fx:id="labelDebutAbo" text="—"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Expiration :" styleClass="form-label" prefWidth="110"/>
+                <Label fx:id="labelFinAbo" text="—"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Montant payé :" styleClass="form-label" prefWidth="110"/>
+                <Label fx:id="labelMontantAbo" text="—"/>
+            </HBox>
+        </VBox>
+
+        <!-- AMENDES -->
+        <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <Label text="MES AMENDES EN ATTENTE" styleClass="section-label"/>
+            <TableView fx:id="tableAmendes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colMontant" text="Montant (FCFA)" prefWidth="140"/>
+                    <TableColumn fx:id="colRaison"  text="Raison"         prefWidth="280"/>
+                    <TableColumn fx:id="colDate"    text="Date"           prefWidth="110"/>
+                    <TableColumn fx:id="colStatut"  text="Statut"         prefWidth="110"/>
+                </columns>
+                <placeholder>
+                    <Label text="Aucune amende en attente ✓" styleClass="label-muted"/>
+                </placeholder>
+            </TableView>
+
+            <Label fx:id="labelTotalAmendes" text="" styleClass="topbar-stat-alert"/>
+        </VBox>
+
+    </HBox>
+
+</VBox>

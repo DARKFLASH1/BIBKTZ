@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.NotificationLecteurController"
+      spacing="0" styleClass="app-bg">
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+        <Label text="🔔  Mes Notifications" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="labelNonLues" text="" styleClass="topbar-stat-alert"/>
+        <Button text="✓  Tout marquer comme lu"
+                onAction="#handleToutMarquerLu"
+                styleClass="btn-primary" prefHeight="36"/>
+    </HBox>
+
+    <VBox spacing="8" VBox.vgrow="ALWAYS" styleClass="content-area">
+        <Label text="NOTIFICATIONS" styleClass="section-label"/>
+
+        <TableView fx:id="tableNotifications" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colType"    text="Type"    prefWidth="180"/>
+                <TableColumn fx:id="colContenu" text="Message" prefWidth="450"/>
+                <TableColumn fx:id="colDate"    text="Date"    prefWidth="105"/>
+                <TableColumn fx:id="colStatut"  text="Statut"  prefWidth="90"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucune notification" styleClass="label-muted"/>
+            </placeholder>
+        </TableView>
+
+        <Button text="✓  Marquer la sélection comme lue"
+                onAction="#handleMarquerLue"
+                styleClass="btn-warning" prefHeight="36"/>
+
+        <Label fx:id="labelMessage" text="" wrapText="true" styleClass="info-box"/>
+    </VBox>
+
+</VBox>

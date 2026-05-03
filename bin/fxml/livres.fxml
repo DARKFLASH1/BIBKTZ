@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.LivreController"
+      spacing="0" styleClass="app-bg">
+
+    <!-- EN-TÊTE MODULE -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+        <Label text="📖  Gestion des Livres" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="champRecherche"
+                   promptText="🔍  Rechercher par titre, auteur, ISBN..."
+                   prefWidth="310.0" styleClass="search-field"/>
+        <Button text="Rechercher" onAction="#handleRechercher"
+                styleClass="btn-primary" prefHeight="36"/>
+    </HBox>
+
+    <!-- CONTENU -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS" styleClass="content-area">
+
+        <!-- TABLEAU -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="LISTE DES LIVRES" styleClass="section-label"/>
+            <TableView fx:id="tableLivres" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTitre"    text="Titre"     prefWidth="210"/>
+                    <TableColumn fx:id="colAuteur"   text="Auteur"    prefWidth="150"/>
+                    <TableColumn fx:id="colIsbn"     text="ISBN"      prefWidth="130"/>
+                    <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="120"/>
+                    <TableColumn fx:id="colAnnee"    text="Année"     prefWidth="75"/>
+                </columns>
+                <placeholder>
+                    <Label text="Aucun livre enregistré" styleClass="label-muted"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- FORMULAIRE avec ScrollPane -->
+        <ScrollPane fitToWidth="true" prefWidth="296.0" styleClass="scroll-pane"
+                    hbarPolicy="NEVER">
+            <VBox fx:id="panneauFormulaire" spacing="10" prefWidth="280.0"
+                  styleClass="card">
+
+                <Label text="Ajouter / Modifier un livre" styleClass="card-title"/>
+                <Separator/>
+
+                <Label text="Titre *" styleClass="form-label"/>
+                <TextField fx:id="champTitre" promptText="Titre du livre" prefWidth="240.0"/>
+
+                <Label text="Auteur *" styleClass="form-label"/>
+                <TextField fx:id="champAuteur" promptText="Nom de l'auteur" prefWidth="240.0"/>
+
+                <Label text="ISBN" styleClass="form-label"/>
+                <TextField fx:id="champIsbn" promptText="Ex: 978-2-07-036024-5" prefWidth="240.0"/>
+
+                <Label text="Édition" styleClass="form-label"/>
+                <TextField fx:id="champEdition" promptText="Ex: 3ème édition" prefWidth="240.0"/>
+
+                <Label text="Catégorie" styleClass="form-label"/>
+                <TextField fx:id="champCategorie" promptText="Ex: Informatique" prefWidth="240.0"/>
+
+                <Label text="Langue" styleClass="form-label"/>
+                <TextField fx:id="champLangue" promptText="Ex: Français" prefWidth="240.0"/>
+
+                <Label text="Année de publication" styleClass="form-label"/>
+                <TextField fx:id="champAnnee" promptText="Ex: 2023" prefWidth="240.0"/>
+
+                <Separator/>
+
+                <HBox fx:id="panneauBoutons" spacing="8">
+                    <Button text="✚ Ajouter"   onAction="#handleAjouter"   styleClass="btn-success" prefWidth="76"/>
+                    <Button text="✎ Modifier"  onAction="#handleModifier"  styleClass="btn-warning" prefWidth="80"/>
+                    <Button text="✖ Supprimer" onAction="#handleSupprimer" styleClass="btn-danger"  prefWidth="80"/>
+                </HBox>
+
+                <Label fx:id="labelMessage" text="" wrapText="true" prefWidth="240"
+                       styleClass="label-success"/>
+
+                <VBox.margin><Insets bottom="8"/></VBox.margin>
+            </VBox>
+        </ScrollPane>
+
+    </HBox>
+
+</VBox>

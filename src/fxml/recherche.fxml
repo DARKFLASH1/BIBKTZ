@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.RechercheController"
+      spacing="0" styleClass="app-bg">
+
+    <!-- EN-TÊTE MODULE -->
+    <HBox styleClass="module-header" alignment="CENTER_LEFT">
+        <Label text="🔍  Recherche avancée" styleClass="module-title"/>
+    </HBox>
+
+    <!-- FILTRES -->
+    <VBox styleClass="card" spacing="16"
+          style="-fx-background-radius: 0; -fx-border-radius: 0; -fx-border-width: 0 0 1 0; -fx-padding: 20 24;">
+
+        <!-- Ligne 1 -->
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Mot-clé (titre, auteur, ISBN, catégorie)" styleClass="form-label"/>
+                <TextField fx:id="champMotCle" promptText="Ex: java, Jiraya, 978-..."/>
+            </VBox>
+            <VBox spacing="5" alignment="BOTTOM_LEFT">
+                <Label text=" " styleClass="form-label"/>
+                <CheckBox fx:id="checkDisponible" text="Disponibles uniquement"/>
+            </VBox>
+        </HBox>
+
+        <!-- Ligne 2 -->
+        <HBox spacing="14" alignment="CENTER_LEFT">
+
+            <VBox spacing="5">
+                <Label text="Catégorie" styleClass="form-label"/>
+                <ComboBox fx:id="comboCategorie" promptText="Toutes"
+                          prefWidth="190" prefHeight="38"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Langue" styleClass="form-label"/>
+                <ComboBox fx:id="comboLangue" promptText="Toutes"
+                          prefWidth="155" prefHeight="38"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Année min" styleClass="form-label"/>
+                <TextField fx:id="champAnneeMin" promptText="Ex: 2000" prefWidth="105"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Année max" styleClass="form-label"/>
+                <TextField fx:id="champAnneeMax" promptText="Ex: 2026" prefWidth="105"/>
+            </VBox>
+
+            <VBox spacing="5" alignment="BOTTOM_LEFT">
+                <Label text=" " styleClass="form-label"/>
+                <HBox spacing="10">
+                    <Button text="🔍  Rechercher" onAction="#handleRechercher"
+                            prefHeight="38" prefWidth="150" styleClass="btn-primary"/>
+                    <Button text="↺  Réinitialiser" onAction="#handleReinitialiser"
+                            prefHeight="38" prefWidth="140" styleClass="btn-warning"/>
+                </HBox>
+            </VBox>
+        </HBox>
+
+        <Label fx:id="labelStatut" text="" styleClass="label-error"/>
+    </VBox>
+
+    <!-- RÉSULTATS -->
+    <VBox VBox.vgrow="ALWAYS" spacing="10" styleClass="content-area">
+
+        <Label fx:id="labelResultats" text="Aucune recherche effectuée."
+               styleClass="label-results"/>
+
+        <TableView fx:id="tableResultats" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTitre"      text="Titre"      prefWidth="230"/>
+                <TableColumn fx:id="colAuteur"     text="Auteur"     prefWidth="170"/>
+                <TableColumn fx:id="colCategorie"  text="Catégorie"  prefWidth="140"/>
+                <TableColumn fx:id="colLangue"     text="Langue"     prefWidth="95"/>
+                <TableColumn fx:id="colAnnee"      text="Année"      prefWidth="75"/>
+                <TableColumn fx:id="colDisponibles" text="Disponibles" prefWidth="95"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucun résultat trouvé." styleClass="label-muted"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

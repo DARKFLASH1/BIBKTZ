@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bib.ktz.controller.UtilisateurController"
+      spacing="0" styleClass="app-bg">
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+        <Label text="👥  Gestion des Utilisateurs" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="champRecherche"
+                   promptText="🔍  Rechercher par nom, prénom, identifiant..."
+                   prefWidth="300.0" styleClass="search-field"/>
+        <Button text="Rechercher" onAction="#handleRechercher"
+                styleClass="btn-primary" prefHeight="36"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS" styleClass="content-area">
+
+        <!-- TABLEAU -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="LISTE DES UTILISATEURS" styleClass="section-label"/>
+            <TableView fx:id="tableUtilisateurs" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNom"         text="Nom"         prefWidth="120"/>
+                    <TableColumn fx:id="colPrenom"      text="Prénom"      prefWidth="120"/>
+                    <TableColumn fx:id="colIdentifiant" text="Identifiant" prefWidth="120"/>
+                    <TableColumn fx:id="colEmail"       text="Email"       prefWidth="175"/>
+                    <TableColumn fx:id="colContact"     text="Contact"     prefWidth="110"/>
+                    <TableColumn fx:id="colRole"        text="Rôle"        prefWidth="95"/>
+                </columns>
+                <placeholder>
+                    <Label text="Aucun utilisateur enregistré" styleClass="label-muted"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- FORMULAIRE avec ScrollPane -->
+        <ScrollPane fitToWidth="true" prefWidth="296.0" styleClass="scroll-pane"
+                    hbarPolicy="NEVER">
+            <VBox spacing="10" prefWidth="280.0" styleClass="card">
+
+                <Label text="Créer / Modifier un compte" styleClass="card-title"/>
+                <Separator/>
+
+                <Label text="Nom *" styleClass="form-label"/>
+                <TextField fx:id="champNom" promptText="Nom de famille" prefWidth="240.0"/>
+
+                <Label text="Prénom *" styleClass="form-label"/>
+                <TextField fx:id="champPrenom" promptText="Prénom" prefWidth="240.0"/>
+
+                <Label text="Sexe *" styleClass="form-label"/>
+                <ComboBox fx:id="comboSexe" promptText="Sélectionner" prefWidth="240.0"/>
+
+                <Label text="Identifiant *" styleClass="form-label"/>
+                <TextField fx:id="champIdentifiant" promptText="Ex: ETU-2024-001" prefWidth="240.0"/>
+
+                <Label text="Email *" styleClass="form-label"/>
+                <TextField fx:id="champEmail" promptText="email@exemple.com" prefWidth="240.0"/>
+
+                <Label text="Contact" styleClass="form-label"/>
+                <TextField fx:id="champContact" promptText="+226 70 00 00 00" prefWidth="240.0"/>
+
+                <Label text="Date de naissance *" styleClass="form-label"/>
+                <DatePicker fx:id="champDateNaissance" promptText="Sélectionner la date"
+                            prefWidth="240.0"/>
+
+                <Label text="Rôle *" styleClass="form-label"/>
+                <ComboBox fx:id="comboRole" promptText="Sélectionner un rôle"
+                          prefWidth="240.0"/>
+
+                <Label text="Mot de passe *" styleClass="form-label"/>
+                <PasswordField fx:id="champMotDePasse" promptText="Min. 6 caractères" prefWidth="240.0"/>
+
+                <Separator/>
+
+                <HBox spacing="8">
+                    <Button text="✚ Créer"   onAction="#handleCreerCompte" styleClass="btn-success" prefWidth="73"/>
+                    <Button text="✎ Modifier" onAction="#handleModifier"   styleClass="btn-warning" prefWidth="83"/>
+                    <Button text="✖ Suppr."  onAction="#handleSupprimer"   styleClass="btn-danger"  prefWidth="73"/>
+                </HBox>
+
+                <Label fx:id="labelMessage" text="" wrapText="true" prefWidth="240"
+                       styleClass="label-success"/>
+
+                <VBox.margin><Insets bottom="8"/></VBox.margin>
+            </VBox>
+        </ScrollPane>
+
+    </HBox>
+
+</VBox>
